@@ -3,40 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4a2c91">
+<meta name="theme-color" content="#2a1a57">
 <title>Văn phòng phẩm</title>
-<meta name="claude:search" content="Trang bán văn phòng phẩm trên điện thoại. Khách chọn món và số lượng, tạo đơn, rồi trả tiền mặt hoặc quét QR chuyển khoản. Giao diện như trang vở ô ly, mực tím. Hàng và giá là mẫu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ban-moi/moi.css">
 </head>
 <body>
-<header class="bia">
-  <div class="nhan">
-    <h1 id="ten"></h1>
-    <p id="chao"></p>
-  </div>
-</header>
+<div class="tren"><div class="khung">
+  <span id="chaoTren"></span>
+  <button type="button" id="moLichSu">Đơn đã đặt</button>
+</div></div>
 
-<nav class="thanh" aria-label="Tìm và lọc hàng">
-  <input id="tim" type="search" placeholder="Tìm bút, vở, giấy A4..." aria-label="Tìm món hàng">
-  <div id="nhom" class="nhom"></div>
-</nav>
+<header class="dau"><div class="khung">
+  <a class="ten" href="#" id="ten"></a>
+  <form class="tim" id="timForm" role="search">
+    <select id="timNhom" aria-label="Tìm trong nhóm"></select>
+    <input id="tim" type="search" placeholder="Tìm bút, vở, giấy A4..." aria-label="Tìm món hàng">
+    <button>Tìm</button>
+  </form>
+  <a class="goi" id="goi" hidden></a>
+  <button type="button" class="gio-nut" id="moGio"></button>
+</div></header>
 
-<main id="hang"></main>
+<nav class="menu" aria-label="Nhóm hàng"><div class="khung" id="menu"></div></nav>
 
-<div class="day" id="day" hidden>
-  <button id="xemDon" class="nut phu" hidden></button>
-  <button id="moGio" class="nut chinh" hidden></button>
-</div>
+<main id="trang"></main>
+
+<footer class="chan"><div class="khung" id="chan"></div></footer>
+
+<div class="lien-he" id="lienHe"></div>
+<button type="button" class="nut chinh gio-duoi" id="gioDuoi" hidden></button>
 
 <dialog id="hop" aria-labelledby="hopTen">
   <div class="hop-dau">
     <h2 id="hopTen"></h2>
     <button id="dong" class="dong" aria-label="Đóng">×</button>
   </div>
-
+  <p id="gioTrong" class="trong">Giỏ chưa có món nào. Bấm “Thêm” ở món bạn cần.</p>
   <form id="gio" novalidate>
     <ul id="gioHang"></ul>
     <fieldset>
@@ -58,13 +64,14 @@
     <p id="loi" class="loi" role="alert"></p>
     <button class="nut chinh" id="tao"></button>
   </form>
-
   <section id="don"></section>
+  <section id="lichSu"></section>
 </dialog>
 
 <script src="cau-hinh.js"></script>
 <script src="san-pham.js"></script>
 <script src="qr.js"></script>
-<script src="app.js"></script>
+<script src="ban-moi/hinh.js"></script>
+<script src="ban-moi/app.js"></script>
 </body>
 </html>
