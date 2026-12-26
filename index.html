@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a2c91">
+<title>Văn phòng phẩm</title>
+<meta name="claude:search" content="Trang bán văn phòng phẩm trên điện thoại. Khách chọn món và số lượng, tạo đơn, rồi trả tiền mặt hoặc quét QR chuyển khoản. Giao diện như trang vở ô ly, mực tím. Hàng và giá là mẫu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bia">
+  <div class="nhan">
+    <h1 id="ten"></h1>
+    <p id="chao"></p>
+  </div>
+</header>
+
+<nav class="thanh" aria-label="Tìm và lọc hàng">
+  <input id="tim" type="search" placeholder="Tìm bút, vở, giấy A4..." aria-label="Tìm món hàng">
+  <div id="nhom" class="nhom"></div>
+</nav>
+
+<main id="hang"></main>
+
+<div class="day" id="day" hidden>
+  <button id="xemDon" class="nut phu" hidden></button>
+  <button id="moGio" class="nut chinh" hidden></button>
+</div>
+
+<dialog id="hop" aria-labelledby="hopTen">
+  <div class="hop-dau">
+    <h2 id="hopTen"></h2>
+    <button id="dong" class="dong" aria-label="Đóng">×</button>
+  </div>
+
+  <form id="gio" novalidate>
+    <ul id="gioHang"></ul>
+    <fieldset>
+      <legend>Nhận hàng</legend>
+      <label><input type="radio" name="nhan" value="quay" checked> Lấy tại quầy</label>
+      <label><input type="radio" name="nhan" value="giao"> Giao tận nơi</label>
+    </fieldset>
+    <label class="o">Tên người mua<input name="ten" autocomplete="name" maxlength="60"></label>
+    <div id="giao" hidden>
+      <label class="o">Số điện thoại<input name="sdt" type="tel" autocomplete="tel" maxlength="15"></label>
+      <label class="o">Địa chỉ giao<input name="diachi" autocomplete="street-address" maxlength="150"></label>
+    </div>
+    <label class="o">Ghi chú (nếu có)<input name="ghichu" maxlength="150"></label>
+    <fieldset>
+      <legend>Trả tiền</legend>
+      <label><input type="radio" name="tra" value="ck" checked> Chuyển khoản</label>
+      <label><input type="radio" name="tra" value="tm"> Tiền mặt</label>
+    </fieldset>
+    <p id="loi" class="loi" role="alert"></p>
+    <button class="nut chinh" id="tao"></button>
+  </form>
+
+  <section id="don"></section>
+</dialog>
+
+<script src="cau-hinh.js"></script>
+<script src="san-pham.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

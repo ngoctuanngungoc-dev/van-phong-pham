@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>In QR vào web</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding: 24px 16px; max-width: 520px; margin: auto; }
+  .to { border: 2px solid var(--muc); border-radius: 4px; padding: 28px 20px; margin: 8px 0 20px; text-align: center; }
+  .to h1 { font: 700 32px/1.25 var(--tay); color: var(--muc); }
+  .to p { font-size: 20px; margin-top: 8px; }
+  .to canvas { width: min(100%, 360px); image-rendering: pixelated; }
+  @media print { .an { display: none !important; } .to { margin: 0; } }
+</style>
+</head>
+<body>
+<label class="o an">Địa chỉ trang web của shop<input id="link" type="url" placeholder="https://..."></label>
+<p id="bao" class="loi an" role="alert"></p>
+<div class="to" id="to" hidden>
+  <h1 id="ten"></h1>
+  <canvas id="qr" role="img" aria-label="Mã QR vào web"></canvas>
+  <p>Quét mã để chọn hàng</p>
+</div>
+<button class="nut chinh an" id="in" hidden>In tờ này</button>
+
+<script src="cau-hinh.js"></script>
+<script src="qr.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  function ve() {
+    let loi = "";
+    try {
+      const u = new URL($("link").value.trim());
+      if (!/^https?:$/.test(u.protocol)) throw 0;
+      if (["localhost", "127.0.0.1"].includes(u.hostname)) loi = "Địa chỉ này chỉ mở được trên máy của bạn. Đưa web lên mạng rồi dán địa chỉ mới vào đây.";
+      veQR($("qr"), u.href, 10);
+    } catch (e) {
+      loi = e instanceof Error && e.message.startsWith("Nội dung") ? "Địa chỉ quá dài, hãy dùng địa chỉ ngắn hơn." : "Dán địa chỉ web đầy đủ, bắt đầu bằng https://";
+      $("to").hidden = $("in").hidden = true;
+      $("bao").textContent = loi;
+      return;
+    }
+    $("bao").textContent = loi;
+    $("to").hidden = $("in").hidden = false;
+  }
+  $("ten").textContent = CUA_HANG.ten;
+  if (location.protocol.startsWith("http")) $("link").value = new URL("./", location.href).href;
+  $("link").addEventListener("input", ve);
+  $("in").onclick = () => print();
+  ve();
+</script>
+</body>
+</html>
